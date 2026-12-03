@@ -1,0 +1,386 @@
+{
+  "en": {
+    "name": "European Disability Card",
+    "description": "Proof of disability status, recognised in all EU Member States",
+    "labels": {
+      "given_name": "Name",
+      "family_name": "Surname",
+      "birthdate": "Date of birth",
+      "picture": "Picture",
+      "document_number": "Card serial number",
+      "date_of_issuance": "Date of issuance",
+      "date_of_expiry": "Expiry date",
+      "issuing_country": "Issuing country",
+      "issuing_authority": "Issuing authority",
+      "assistance": "Assistance (A)"
+    }
+  },
+  "bg": {
+    "name": "Европейска карта за хора с увреждания",
+    "description": "Доказателство за статус на лице с увреждане, признато във всички държави членки на ЕС",
+    "labels": {
+      "given_name": "Име",
+      "family_name": "Фамилия",
+      "birthdate": "Дата на раждане",
+      "picture": "Снимка",
+      "document_number": "Сериен номер на картата",
+      "date_of_issuance": "Дата на издаване",
+      "date_of_expiry": "Срок на валидност",
+      "issuing_country": "Държава на издаване",
+      "issuing_authority": "Издаващ орган",
+      "assistance": "Асистенция (A)"
+    }
+  },
+  "cs": {
+    "name": "Evropský průkaz osoby se zdravotním postižením",
+    "description": "Doklad o statusu osoby se zdravotním postižením uznávaný ve všech členských státech EU",
+    "labels": {
+      "given_name": "Jméno",
+      "family_name": "Příjmení",
+      "birthdate": "Datum narození",
+      "picture": "Fotografie",
+      "document_number": "Sériové číslo průkazu",
+      "date_of_issuance": "Datum vydání",
+      "date_of_expiry": "Datum skončení platnosti",
+      "issuing_country": "Stát vydání",
+      "issuing_authority": "Vydávající orgán",
+      "assistance": "Asistence (A)"
+    }
+  },
+  "da": {
+    "name": "Europæisk handicapkort",
+    "description": "Bevis for handicapstatus, anerkendt i alle EU-medlemsstater",
+    "labels": {
+      "given_name": "Fornavn",
+      "family_name": "Efternavn",
+      "birthdate": "Fødselsdato",
+      "picture": "Billede",
+      "document_number": "Kortets serienummer",
+      "date_of_issuance": "Udstedelsesdato",
+      "date_of_expiry": "Udløbsdato",
+      "issuing_country": "Udstedende land",
+      "issuing_authority": "Udstedende myndighed",
+      "assistance": "Assistance (A)"
+    }
+  },
+  "de": {
+    "name": "Europäischer Behindertenausweis",
+    "description": "Nachweis des Behindertenstatus, anerkannt in allen EU-Mitgliedstaaten",
+    "labels": {
+      "given_name": "Vorname",
+      "family_name": "Nachname",
+      "birthdate": "Geburtsdatum",
+      "picture": "Lichtbild",
+      "document_number": "Seriennummer des Ausweises",
+      "date_of_issuance": "Ausstellungsdatum",
+      "date_of_expiry": "Ablaufdatum",
+      "issuing_country": "Ausstellungsstaat",
+      "issuing_authority": "Ausstellende Behörde",
+      "assistance": "Assistenz (A)"
+    }
+  },
+  "el": {
+    "name": "Ευρωπαϊκή κάρτα αναπηρίας",
+    "description": "Απόδειξη της ιδιότητας ατόμου με αναπηρία, αναγνωρισμένη σε όλα τα κράτη μέλη της ΕΕ",
+    "labels": {
+      "given_name": "Όνομα",
+      "family_name": "Επώνυμο",
+      "birthdate": "Ημερομηνία γέννησης",
+      "picture": "Φωτογραφία",
+      "document_number": "Σειριακός αριθμός κάρτας",
+      "date_of_issuance": "Ημερομηνία έκδοσης",
+      "date_of_expiry": "Ημερομηνία λήξης",
+      "issuing_country": "Κράτος έκδοσης",
+      "issuing_authority": "Αρχή έκδοσης",
+      "assistance": "Υποστήριξη (A)"
+    }
+  },
+  "es": {
+    "name": "Tarjeta Europea de Discapacidad",
+    "description": "Prueba de la condición de persona con discapacidad, reconocida en todos los Estados miembros de la UE",
+    "labels": {
+      "given_name": "Nombre",
+      "family_name": "Apellidos",
+      "birthdate": "Fecha de nacimiento",
+      "picture": "Fotografía",
+      "document_number": "Número de serie de la tarjeta",
+      "date_of_issuance": "Fecha de expedición",
+      "date_of_expiry": "Fecha de caducidad",
+      "issuing_country": "País de expedición",
+      "issuing_authority": "Autoridad expedidora",
+      "assistance": "Asistencia (A)"
+    }
+  },
+  "et": {
+    "name": "Euroopa puudega inimese kaart",
+    "description": "Puude tõend, mida tunnustatakse kõigis ELi liikmesriikides",
+    "labels": {
+      "given_name": "Eesnimi",
+      "family_name": "Perekonnanimi",
+      "birthdate": "Sünniaeg",
+      "picture": "Foto",
+      "document_number": "Kaardi seerianumber",
+      "date_of_issuance": "Väljastamise kuupäev",
+      "date_of_expiry": "Kehtivuse lõpp",
+      "issuing_country": "Väljaandnud riik",
+      "issuing_authority": "Väljaandnud asutus",
+      "assistance": "Abistamine (A)"
+    }
+  },
+  "fi": {
+    "name": "Eurooppalainen vammaiskortti",
+    "description": "Todiste vammaisuudesta, tunnustetaan kaikissa EU:n jäsenvaltioissa",
+    "labels": {
+      "given_name": "Etunimi",
+      "family_name": "Sukunimi",
+      "birthdate": "Syntymäaika",
+      "picture": "Kuva",
+      "document_number": "Kortin sarjanumero",
+      "date_of_issuance": "Myöntämispäivä",
+      "date_of_expiry": "Viimeinen voimassaolopäivä",
+      "issuing_country": "Myöntäjämaa",
+      "issuing_authority": "Myöntäjä",
+      "assistance": "Avustaja (A)"
+    }
+  },
+  "fr": {
+    "name": "Carte européenne du handicap",
+    "description": "Preuve du statut de personne handicapée, reconnue dans tous les États membres de l'UE",
+    "labels": {
+      "given_name": "Prénom",
+      "family_name": "Nom",
+      "birthdate": "Date de naissance",
+      "picture": "Photographie",
+      "document_number": "Numéro de série de la carte",
+      "date_of_issuance": "Date de délivrance",
+      "date_of_expiry": "Date d'expiration",
+      "issuing_country": "Pays de délivrance",
+      "issuing_authority": "Autorité de délivrance",
+      "assistance": "Assistance (A)"
+    }
+  },
+  "ga": {
+    "name": "Cárta Míchumais Eorpach",
+    "description": "Cruthúnas ar stádas míchumais, aitheanta i ngach Ballstát den Aontas Eorpach",
+    "labels": {
+      "given_name": "Túsainm",
+      "family_name": "Sloinne",
+      "birthdate": "Dáta breithe",
+      "picture": "Pictiúr",
+      "document_number": "Sraithuimhir an chárta",
+      "date_of_issuance": "Dáta eisiúna",
+      "date_of_expiry": "Dáta éaga",
+      "issuing_country": "Tír eisiúna",
+      "issuing_authority": "Údarás eisiúna",
+      "assistance": "Cúnamh (A)"
+    }
+  },
+  "hr": {
+    "name": "Europska iskaznica za osobe s invaliditetom",
+    "description": "Dokaz o statusu osobe s invaliditetom, priznat u svim državama članicama EU-a",
+    "labels": {
+      "given_name": "Ime",
+      "family_name": "Prezime",
+      "birthdate": "Datum rođenja",
+      "picture": "Slika",
+      "document_number": "Serijski broj iskaznice",
+      "date_of_issuance": "Datum izdavanja",
+      "date_of_expiry": "Datum isteka",
+      "issuing_country": "Država izdavanja",
+      "issuing_authority": "Tijelo koje je izdalo iskaznicu",
+      "assistance": "Pomoć (A)"
+    }
+  },
+  "hu": {
+    "name": "Európai fogyatékossági kártya",
+    "description": "A fogyatékossági státusz igazolása, az EU minden tagállamában elismerve",
+    "labels": {
+      "given_name": "Utónév",
+      "family_name": "Vezetéknév",
+      "birthdate": "Születési idő",
+      "picture": "Fénykép",
+      "document_number": "A kártya sorozatszáma",
+      "date_of_issuance": "Kiállítás dátuma",
+      "date_of_expiry": "Lejárat dátuma",
+      "issuing_country": "Kiállító ország",
+      "issuing_authority": "Kiállító hatóság",
+      "assistance": "Segítő (A)"
+    }
+  },
+  "it": {
+    "name": "Carta europea della disabilità",
+    "description": "Prova della condizione di disabilità, riconosciuta in tutti gli Stati membri dell'UE",
+    "labels": {
+      "given_name": "Nome",
+      "family_name": "Cognome",
+      "birthdate": "Data di nascita",
+      "picture": "Fotografia",
+      "document_number": "Numero di serie della carta",
+      "date_of_issuance": "Data di rilascio",
+      "date_of_expiry": "Data di scadenza",
+      "issuing_country": "Paese di rilascio",
+      "issuing_authority": "Autorità di rilascio",
+      "assistance": "Assistenza (A)"
+    }
+  },
+  "lt": {
+    "name": "Europos asmens su negalia kortelė",
+    "description": "Negalios statuso įrodymas, pripažįstamas visose ES valstybėse narėse",
+    "labels": {
+      "given_name": "Vardas",
+      "family_name": "Pavardė",
+      "birthdate": "Gimimo data",
+      "picture": "Nuotrauka",
+      "document_number": "Kortelės serijos numeris",
+      "date_of_issuance": "Išdavimo data",
+      "date_of_expiry": "Galiojimo pabaigos data",
+      "issuing_country": "Išdavusi valstybė",
+      "issuing_authority": "Išdavusi institucija",
+      "assistance": "Pagalba (A)"
+    }
+  },
+  "lv": {
+    "name": "Eiropas invaliditātes karte",
+    "description": "Invaliditātes statusa apliecinājums, atzīts visās ES dalībvalstīs",
+    "labels": {
+      "given_name": "Vārds",
+      "family_name": "Uzvārds",
+      "birthdate": "Dzimšanas datums",
+      "picture": "Fotoattēls",
+      "document_number": "Kartes sērijas numurs",
+      "date_of_issuance": "Izdošanas datums",
+      "date_of_expiry": "Derīguma termiņš",
+      "issuing_country": "Izdevēja valsts",
+      "issuing_authority": "Izdevēja iestāde",
+      "assistance": "Palīdzība (A)"
+    }
+  },
+  "mt": {
+    "name": "Kard Ewropea tad-Diżabilità",
+    "description": "Prova tal-istatus ta' diżabilità, rikonoxxuta fl-Istati Membri kollha tal-UE",
+    "labels": {
+      "given_name": "Isem",
+      "family_name": "Kunjom",
+      "birthdate": "Data tat-twelid",
+      "picture": "Ritratt",
+      "document_number": "Numru tas-serje tal-kard",
+      "date_of_issuance": "Data tal-ħruġ",
+      "date_of_expiry": "Data tal-iskadenza",
+      "issuing_country": "Pajjiż tal-ħruġ",
+      "issuing_authority": "Awtorità tal-ħruġ",
+      "assistance": "Assistenza (A)"
+    }
+  },
+  "nl": {
+    "name": "Europese kaart voor personen met een handicap",
+    "description": "Bewijs van de handicapstatus, erkend in alle EU-lidstaten",
+    "labels": {
+      "given_name": "Voornaam",
+      "family_name": "Achternaam",
+      "birthdate": "Geboortedatum",
+      "picture": "Foto",
+      "document_number": "Serienummer van de kaart",
+      "date_of_issuance": "Datum van afgifte",
+      "date_of_expiry": "Vervaldatum",
+      "issuing_country": "Land van afgifte",
+      "issuing_authority": "Afgevende instantie",
+      "assistance": "Assistentie (A)"
+    }
+  },
+  "pl": {
+    "name": "Europejska karta osoby z niepełnosprawnością",
+    "description": "Potwierdzenie statusu osoby z niepełnosprawnością, uznawane we wszystkich państwach członkowskich UE",
+    "labels": {
+      "given_name": "Imię",
+      "family_name": "Nazwisko",
+      "birthdate": "Data urodzenia",
+      "picture": "Zdjęcie",
+      "document_number": "Numer seryjny karty",
+      "date_of_issuance": "Data wydania",
+      "date_of_expiry": "Data ważności",
+      "issuing_country": "Państwo wydania",
+      "issuing_authority": "Organ wydający",
+      "assistance": "Asystencja (A)"
+    }
+  },
+  "pt": {
+    "name": "Cartão europeu de deficiência",
+    "description": "Prova do estatuto de pessoa com deficiência, reconhecida em todos os Estados-Membros da UE",
+    "labels": {
+      "given_name": "Nome próprio",
+      "family_name": "Apelido",
+      "birthdate": "Data de nascimento",
+      "picture": "Fotografia",
+      "document_number": "Número de série do cartão",
+      "date_of_issuance": "Data de emissão",
+      "date_of_expiry": "Data de validade",
+      "issuing_country": "País de emissão",
+      "issuing_authority": "Autoridade emissora",
+      "assistance": "Assistência (A)"
+    }
+  },
+  "ro": {
+    "name": "Card european pentru dizabilitate",
+    "description": "Dovada statutului de persoană cu dizabilități, recunoscută în toate statele membre ale UE",
+    "labels": {
+      "given_name": "Prenume",
+      "family_name": "Nume",
+      "birthdate": "Data nașterii",
+      "picture": "Fotografie",
+      "document_number": "Numărul de serie al cardului",
+      "date_of_issuance": "Data emiterii",
+      "date_of_expiry": "Data expirării",
+      "issuing_country": "Țara emitentă",
+      "issuing_authority": "Autoritatea emitentă",
+      "assistance": "Asistență (A)"
+    }
+  },
+  "sk": {
+    "name": "Európsky preukaz osoby so zdravotným postihnutím",
+    "description": "Doklad o statuse osoby so zdravotným postihnutím uznávaný vo všetkých členských štátoch EÚ",
+    "labels": {
+      "given_name": "Meno",
+      "family_name": "Priezvisko",
+      "birthdate": "Dátum narodenia",
+      "picture": "Fotografia",
+      "document_number": "Sériové číslo preukazu",
+      "date_of_issuance": "Dátum vydania",
+      "date_of_expiry": "Dátum uplynutia platnosti",
+      "issuing_country": "Štát vydania",
+      "issuing_authority": "Vydávajúci orgán",
+      "assistance": "Asistencia (A)"
+    }
+  },
+  "sl": {
+    "name": "Evropska kartica ugodnosti za invalide",
+    "description": "Dokazilo o statusu invalida, priznano v vseh državah članicah EU",
+    "labels": {
+      "given_name": "Ime",
+      "family_name": "Priimek",
+      "birthdate": "Datum rojstva",
+      "picture": "Slika",
+      "document_number": "Serijska številka kartice",
+      "date_of_issuance": "Datum izdaje",
+      "date_of_expiry": "Datum izteka veljavnosti",
+      "issuing_country": "Država izdaje",
+      "issuing_authority": "Organ izdaje",
+      "assistance": "Pomoč (A)"
+    }
+  },
+  "sv": {
+    "name": "EU-intyg om funktionsnedsättning",
+    "description": "Bevis om funktionsnedsättning som erkänns i alla EU:s medlemsstater",
+    "labels": {
+      "given_name": "Förnamn",
+      "family_name": "Efternamn",
+      "birthdate": "Födelsedatum",
+      "picture": "Bild",
+      "document_number": "Serienummer",
+      "date_of_issuance": "Utfärdandedatum",
+      "date_of_expiry": "Sista giltighetsdag",
+      "issuing_country": "Utfärdande land",
+      "issuing_authority": "Utfärdande myndighet",
+      "assistance": "Assistans (A)"
+    }
+  }
+}

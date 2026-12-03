@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 540" width="856" height="540" role="img" aria-labelledby="title desc" xml:lang="de">
+  <title id="title">European Disability Card – Europäischer Behindertenausweis</title>
+  <desc id="desc">Ausstellungsstaat: {{issuing_country}}. Vorname: {{given_name}}. Nachname: {{family_name}}. Geburtsdatum: {{birthdate}}. Seriennummer des Ausweises: {{document_number}}. Ausstellungsdatum: {{date_of_issuance}}. Ablaufdatum: {{date_of_expiry}}. Assistenz (A): {{assistance}}</desc>
+  <defs>
+    <clipPath id="card"><rect width="856" height="540" rx="32"/></clipPath>
+    <clipPath id="field"><rect x="316" y="224" width="510" height="296"/></clipPath>
+    <clipPath id="hologram"><rect x="696" y="21" width="138" height="89" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)" font-family="Arial, 'Liberation Sans', 'Helvetica Neue', Helvetica, sans-serif">
+    <!-- Dark blue card with light blue circles (Annex I, point 3) -->
+    <rect width="856" height="540" fill="#004494"/>
+    <circle cx="644" cy="59" r="398" fill="#006eb7" opacity="0.3"/>
+    <circle cx="644" cy="59" r="195" fill="#006eb7" opacity="0.6"/>
+
+    <!-- Country code surrounded by the circle of 12 stars (Annex I, point 5) -->
+    <g fill="#ffffff"><polygon points="78.0,15.5 76.1,21.4 69.9,21.4 74.9,25.0 73.0,30.9 78.0,27.2 83.0,30.9 81.1,25.0 86.1,21.4 79.9,21.4"/><polygon points="104.0,22.5 102.1,28.3 95.9,28.3 100.9,32.0 99.0,37.8 104.0,34.2 109.0,37.8 107.1,32.0 112.1,28.3 105.9,28.3"/><polygon points="123.0,41.5 121.1,47.4 114.9,47.4 119.9,51.0 118.0,56.9 123.0,53.2 128.0,56.9 126.1,51.0 131.1,47.4 124.9,47.4"/><polygon points="130.0,67.5 128.1,73.4 121.9,73.4 126.9,77.0 125.0,82.9 130.0,79.2 135.0,82.9 133.1,77.0 138.1,73.4 131.9,73.4"/><polygon points="123.0,93.5 121.1,99.4 114.9,99.4 119.9,103.0 118.0,108.9 123.0,105.2 128.0,108.9 126.1,103.0 131.1,99.4 124.9,99.4"/><polygon points="104.0,112.5 102.1,118.4 95.9,118.4 100.9,122.0 99.0,127.9 104.0,124.3 109.0,127.9 107.1,122.0 112.1,118.4 105.9,118.4"/><polygon points="78.0,119.5 76.1,125.4 69.9,125.4 74.9,129.0 73.0,134.9 78.0,131.2 83.0,134.9 81.1,129.0 86.1,125.4 79.9,125.4"/><polygon points="52.0,112.5 50.1,118.4 43.9,118.4 48.9,122.0 47.0,127.9 52.0,124.3 57.0,127.9 55.1,122.0 60.1,118.4 53.9,118.4"/><polygon points="33.0,93.5 31.1,99.4 24.9,99.4 29.9,103.0 28.0,108.9 33.0,105.2 38.0,108.9 36.1,103.0 41.1,99.4 34.9,99.4"/><polygon points="26.0,67.5 24.1,73.4 17.9,73.4 22.9,77.0 21.0,82.9 26.0,79.2 31.0,82.9 29.1,77.0 34.1,73.4 27.9,73.4"/><polygon points="33.0,41.5 31.1,47.4 24.9,47.4 29.9,51.0 28.0,56.9 33.0,53.2 38.0,56.9 36.1,51.0 41.1,47.4 34.9,47.4"/><polygon points="52.0,22.5 50.1,28.3 43.9,28.3 48.9,32.0 47.0,37.8 52.0,34.2 57.0,37.8 55.1,32.0 60.1,28.3 53.9,28.3"/></g>
+    <text x="78" y="88" font-size="34" font-weight="700" fill="#ffffff" text-anchor="middle">{{issuing_country}}</text>
+
+    <!-- Hologram -->
+    <g clip-path="url(#hologram)">
+      <rect x="696" y="21" width="138" height="89" fill="#c4c8d0" opacity="0.85"/>
+      <g font-size="10.5" fill="#ffffff" opacity="0.9">
+        <text x="690" y="33">European Disability Card European Disability Card</text><text x="650" y="46">European Disability Card European Disability Card</text><text x="690" y="59">European Disability Card European Disability Card</text><text x="650" y="72">European Disability Card European Disability Card</text><text x="690" y="85">European Disability Card European Disability Card</text><text x="650" y="98">European Disability Card European Disability Card</text><text x="690" y="111">European Disability Card European Disability Card</text>
+      </g>
+      <g fill="#ffffff"><polygon points="765.0,34.5 764.0,37.6 760.7,37.6 763.4,39.5 762.4,42.6 765.0,40.7 767.6,42.6 766.6,39.5 769.3,37.6 766.0,37.6"/><polygon points="778.0,38.0 777.0,41.1 773.7,41.1 776.4,43.0 775.4,46.1 778.0,44.2 780.6,46.1 779.6,43.0 782.3,41.1 779.0,41.1"/><polygon points="787.5,47.5 786.5,50.6 783.2,50.6 785.9,52.5 784.9,55.6 787.5,53.7 790.2,55.6 789.2,52.5 791.8,50.6 788.5,50.6"/><polygon points="791.0,60.5 790.0,63.6 786.7,63.6 789.4,65.5 788.4,68.6 791.0,66.7 793.6,68.6 792.6,65.5 795.3,63.6 792.0,63.6"/><polygon points="787.5,73.5 786.5,76.6 783.2,76.6 785.9,78.5 784.9,81.6 787.5,79.7 790.2,81.6 789.2,78.5 791.8,76.6 788.5,76.6"/><polygon points="778.0,83.0 777.0,86.1 773.7,86.1 776.4,88.0 775.4,91.2 778.0,89.2 780.6,91.2 779.6,88.0 782.3,86.1 779.0,86.1"/><polygon points="765.0,86.5 764.0,89.6 760.7,89.6 763.4,91.5 762.4,94.6 765.0,92.7 767.6,94.6 766.6,91.5 769.3,89.6 766.0,89.6"/><polygon points="752.0,83.0 751.0,86.1 747.7,86.1 750.4,88.0 749.4,91.2 752.0,89.2 754.6,91.2 753.6,88.0 756.3,86.1 753.0,86.1"/><polygon points="742.5,73.5 741.5,76.6 738.2,76.6 740.8,78.5 739.8,81.6 742.5,79.7 745.1,81.6 744.1,78.5 746.8,76.6 743.5,76.6"/><polygon points="739.0,60.5 738.0,63.6 734.7,63.6 737.4,65.5 736.4,68.6 739.0,66.7 741.6,68.6 740.6,65.5 743.3,63.6 740.0,63.6"/><polygon points="742.5,47.5 741.5,50.6 738.2,50.6 740.8,52.5 739.8,55.6 742.5,53.7 745.1,55.6 744.1,52.5 746.8,50.6 743.5,50.6"/><polygon points="752.0,38.0 751.0,41.1 747.7,41.1 750.4,43.0 749.4,46.1 752.0,44.2 754.6,46.1 753.6,43.0 756.3,41.1 753.0,41.1"/></g>
+    </g>
+
+    <!-- Picture of the card holder: a wallet shows it from the picture claim -->
+    <rect x="20" y="224" width="210" height="296" fill="#ffffff"/>
+    <g fill="#dbe6f3">
+      <circle cx="125" cy="330" r="44"/>
+      <path d="M41 520 C41 432 88 392 125 392 C162 392 209 432 209 520 Z"/>
+    </g>
+
+    <!-- Data fields (Annex I, points 2 and 4) -->
+    <g fill="#ffffff"><rect x="316" y="224" width="520" height="41"/><rect x="316" y="275" width="520" height="41"/><rect x="316" y="326" width="520" height="41"/><rect x="316" y="377" width="520" height="41"/><rect x="316" y="428" width="520" height="41"/><rect x="316" y="479" width="520" height="41"/></g>
+
+    <!-- 'European Disability Card' in braille, Marburg code dimensions (Annex I, point 7) -->
+    <g fill="#a7a9ac" opacity="0.65"><circle cx="203" cy="30" r="7.5"/><circle cx="228" cy="55" r="7.5"/><circle cx="263" cy="30" r="7.5"/><circle cx="263" cy="80" r="7.5"/><circle cx="288" cy="80" r="7.5"/><circle cx="323" cy="30" r="7.5"/><circle cx="323" cy="55" r="7.5"/><circle cx="323" cy="80" r="7.5"/><circle cx="348" cy="55" r="7.5"/><circle cx="383" cy="30" r="7.5"/><circle cx="383" cy="80" r="7.5"/><circle cx="408" cy="55" r="7.5"/><circle cx="443" cy="30" r="7.5"/><circle cx="443" cy="55" r="7.5"/><circle cx="443" cy="80" r="7.5"/><circle cx="468" cy="30" r="7.5"/><circle cx="503" cy="30" r="7.5"/><circle cx="528" cy="55" r="7.5"/><circle cx="563" cy="30" r="7.5"/><circle cx="623" cy="30" r="7.5"/><circle cx="623" cy="80" r="7.5"/><circle cx="648" cy="30" r="7.5"/><circle cx="648" cy="55" r="7.5"/><circle cx="144" cy="130" r="7.5"/><circle cx="169" cy="130" r="7.5"/><circle cx="169" cy="155" r="7.5"/><circle cx="204" cy="155" r="7.5"/><circle cx="229" cy="130" r="7.5"/><circle cx="264" cy="155" r="7.5"/><circle cx="264" cy="180" r="7.5"/><circle cx="289" cy="130" r="7.5"/><circle cx="324" cy="130" r="7.5"/><circle cx="384" cy="130" r="7.5"/><circle cx="384" cy="155" r="7.5"/><circle cx="444" cy="155" r="7.5"/><circle cx="469" cy="130" r="7.5"/><circle cx="504" cy="130" r="7.5"/><circle cx="504" cy="155" r="7.5"/><circle cx="504" cy="180" r="7.5"/><circle cx="564" cy="155" r="7.5"/><circle cx="589" cy="130" r="7.5"/><circle cx="624" cy="155" r="7.5"/><circle cx="624" cy="180" r="7.5"/><circle cx="649" cy="130" r="7.5"/><circle cx="649" cy="155" r="7.5"/><circle cx="684" cy="130" r="7.5"/><circle cx="684" cy="180" r="7.5"/><circle cx="709" cy="130" r="7.5"/><circle cx="709" cy="155" r="7.5"/><circle cx="709" cy="180" r="7.5"/><circle cx="203" cy="229" r="7.5"/><circle cx="228" cy="229" r="7.5"/><circle cx="263" cy="229" r="7.5"/><circle cx="323" cy="229" r="7.5"/><circle cx="323" cy="254" r="7.5"/><circle cx="323" cy="279" r="7.5"/><circle cx="348" cy="254" r="7.5"/><circle cx="383" cy="229" r="7.5"/><circle cx="408" cy="229" r="7.5"/><circle cx="408" cy="254" r="7.5"/></g>
+
+    <!-- Field labels and values -->
+    <text x="326" y="237" font-size="10.5" fill="#004494">Vorname/Name</text><text x="326" y="258" font-size="19" font-weight="700" fill="#0b1f44" clip-path="url(#field)">{{given_name}}</text><text x="326" y="288" font-size="10.5" fill="#004494">Nachname/Surname</text><text x="326" y="309" font-size="19" font-weight="700" fill="#0b1f44" clip-path="url(#field)">{{family_name}}</text><text x="326" y="339" font-size="10.5" fill="#004494">Geburtsdatum/Date of birth</text><text x="326" y="360" font-size="19" font-weight="700" fill="#0b1f44" clip-path="url(#field)">{{birthdate}}</text><text x="326" y="390" font-size="10.5" fill="#004494">Seriennummer des Ausweises/Card serial number</text><text x="326" y="411" font-size="19" font-weight="700" fill="#0b1f44" clip-path="url(#field)">{{document_number}}</text><text x="326" y="441" font-size="10.5" fill="#004494">Ausstellungsdatum/Date of issuance</text><text x="326" y="462" font-size="19" font-weight="700" fill="#0b1f44" clip-path="url(#field)">{{date_of_issuance}}</text><text x="326" y="492" font-size="10.5" fill="#004494">Ablaufdatum/Expiry date</text><text x="326" y="513" font-size="19" font-weight="700" fill="#0b1f44" clip-path="url(#field)">{{date_of_expiry}}</text>
+
+    <!-- 'European Disability Card' in English and in the locale's language (Annex I, point 7) -->
+    <g fill="#ffffff">
+      <text x="416.5" y="92" font-size="46" text-anchor="middle">European Disability Card</text><text x="416.5" y="140" font-size="32.9" text-anchor="middle">Europäischer Behindertenausweis</text>
+    </g>
+
+    <!-- The optional letter 'A' (Annex I, point 8) -->
+    <text x="834" y="213" font-size="44" fill="#ffffff" text-anchor="end">{{assistance}}</text>
+  </g>
+</svg>

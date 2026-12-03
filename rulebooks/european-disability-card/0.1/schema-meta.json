@@ -1,0 +1,20 @@
+{
+  "id": "12d25c54-f42d-40e4-8130-eb491ca3645b",
+  "version": "0.1.0",
+  "rulebookURI": "https://disability.digicredential.eu/rulebooks/european-disability-card/0.1/rulebook-european-disability-card.html",
+  "trustedAuthorities": [
+    {
+      "frameworkType": "etsi_tl",
+      "value": "https://ec.europa.eu/tools/lotl/eu-lotl.xml"
+    }
+  ],
+  "attestationLoS": "iso_18045_high",
+  "bindingType": "key",
+  "supportedFormats": ["dc+sd-jwt"],
+  "schemaURIs": [
+    {
+      "formatIdentifier": "dc+sd-jwt",
+      "uri": "https://disability.digicredential.eu/credentials/0.1.0/EuropeanDisabilityCardVCT.json"
+    }
+  ]
+}

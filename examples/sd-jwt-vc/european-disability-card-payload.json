@@ -1,0 +1,34 @@
+{
+  "iss": "https://edc.example.org",
+  "vct": "https://disability.digicredential.eu/credentials/0.1.0/EuropeanDisabilityCardVCT.json",
+  "vct#integrity": "sha256-I2guXCBVaswjbkiBPU+BpFvAfFIbuVEkD/nton6OaTY=",
+  "iat": 1794819600,
+  "exp": 1952553599,
+  "status": {
+    "status_list": {
+      "idx": 2087,
+      "uri": "https://edc.example.org/status/1"
+    }
+  },
+  "date_of_issuance": "2026-11-16",
+  "date_of_expiry": "2031-11-15",
+  "issuing_country": "FI",
+  "cnf": {
+    "jwk": {
+      "kty": "EC",
+      "crv": "P-256",
+      "x": "12umBBALFCLjvSH6fIFQZ_H3K4hDgMJnWrLJ-GMryOw",
+      "y": "fbDxJKnxBNWge-y10m9jbDge3vErL4pAmH-DBbj_Ngs"
+    }
+  },
+  "_sd": [
+    "C5lli345YHnTHzLRb8hIw-W8xOC8v7SyxBqFe7Ao_uw",
+    "HhSd075TVCuvt1MOxHJBsG9XVHoH89CdTujtRO8JGqI",
+    "R6tg6_XvKDk0VVnotyEpw7Fi1BTSBaLLD4gimdTgsdA",
+    "a5ouajNG_ebnAO2eoBTbFvMQnWnaZtkebm3W_bj-5_E",
+    "frxrA4iSThMnLbOraUt5ky_vH-hFOnaUSS5WZ9iu6rQ",
+    "nIKYGgRT3KxSq5f_Yn2t_lJaIcIAk0t7Q9zPzOsENwI",
+    "veYjPwv9NjhiNEeDsctfbjhRiYIq99gjAYnvXNRU5eA"
+  ],
+  "_sd_alg": "sha-256"
+}
