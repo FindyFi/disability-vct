@@ -1,0 +1,27 @@
+{
+  "iss": "https://disability-card-issuers.trustregistry.eu",
+  "sub": "https://disability-card-issuers.trustregistry.eu",
+  "iat": 1794819600,
+  "exp": 1794906000,
+  "jwks": {
+    "keys": [
+      {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "Uhpm_Tb3QrhQUCLREC4dtn5RJ_eXarCgzwCG4l0m87c",
+        "y": "tGcu2za8HMyhY6owexWRnNdOVgeDg1pJ0EVCePJyP3c",
+        "kid": "anchor-key-1",
+        "use": "sig",
+        "alg": "ES256"
+      }
+    ]
+  },
+  "metadata": {
+    "federation_entity": {
+      "organization_name": "Findynet Cooperative",
+      "federation_fetch_endpoint": "https://disability-card-issuers.trustregistry.eu/fetch",
+      "federation_list_endpoint": "https://disability-card-issuers.trustregistry.eu/list",
+      "policy_uri": "https://disability-card-issuers.trustregistry.eu/policy"
+    }
+  }
+}

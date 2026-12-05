@@ -1,0 +1,115 @@
+{
+  "iss": "https://edc.example.org",
+  "sub": "https://edc.example.org",
+  "iat": 1794819600,
+  "exp": 1794906000,
+  "jwks": {
+    "keys": [
+      {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "bAMZfTbpkQSlUH_76EYCl6-ZyPAIc-dURBMbzWE_Rng",
+        "y": "lzp7CeXbjTGJ5q1_pUe8bzKn3rSkun_cZnU2yUVG2Uw",
+        "kid": "federation-key-1",
+        "use": "sig",
+        "alg": "ES256"
+      }
+    ]
+  },
+  "authority_hints": [
+    "https://disability-card-issuers.trustregistry.eu"
+  ],
+  "metadata": {
+    "federation_entity": {
+      "organization_name": "Example Disability Card Authority",
+      "contacts": [
+        "edc@edc.example.org"
+      ]
+    },
+    "openid_credential_issuer": {
+      "credential_issuer": "https://edc.example.org",
+      "authorization_servers": [
+        "https://edc.example.org"
+      ],
+      "credential_endpoint": "https://edc.example.org/credential",
+      "nonce_endpoint": "https://edc.example.org/nonce",
+      "display": [
+        {
+          "locale": "en",
+          "name": "Example Disability Card Authority"
+        },
+        {
+          "locale": "fi",
+          "name": "Esimerkkiviranomainen"
+        }
+      ],
+      "credential_configurations_supported": {
+        "EuropeanDisabilityCard_dc+sd-jwt": {
+          "format": "dc+sd-jwt",
+          "vct": "https://disability.digicredential.eu/credentials/0.1.0/EuropeanDisabilityCardVCT.json",
+          "vct#integrity": "sha256-I2guXCBVaswjbkiBPU+BpFvAfFIbuVEkD/nton6OaTY=",
+          "scope": "EuropeanDisabilityCard",
+          "cryptographic_binding_methods_supported": [
+            "jwk"
+          ],
+          "credential_signing_alg_values_supported": [
+            "ES256"
+          ],
+          "proof_types_supported": {
+            "jwt": {
+              "proof_signing_alg_values_supported": [
+                "ES256"
+              ]
+            }
+          },
+          "credential_metadata": {
+            "display": [
+              {
+                "locale": "en",
+                "name": "European Disability Card",
+                "description": "Proof of disability status, recognised in all EU Member States",
+                "background_color": "#004494",
+                "text_color": "#ffffff"
+              },
+              {
+                "locale": "fi",
+                "name": "Eurooppalainen vammaiskortti",
+                "description": "Todiste vammaisuudesta, tunnustetaan kaikissa EU:n jäsenvaltioissa",
+                "background_color": "#004494",
+                "text_color": "#ffffff"
+              }
+            ]
+          }
+        }
+      },
+      "jwks": {
+        "keys": [
+          {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "Nlv4kGEgwKpP9NOlYqPaDkJyTXJ9FOAUKQRD6MGVHik",
+            "y": "OgP4n-z_cWt_w-D8LK96VVPlgLKd3-BNdR8hHLjTQjk",
+            "kid": "edc-signing-key-1",
+            "use": "sig",
+            "alg": "ES256"
+          }
+        ]
+      }
+    },
+    "vc_issuer": {
+      "jwks": {
+        "keys": [
+          {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "Nlv4kGEgwKpP9NOlYqPaDkJyTXJ9FOAUKQRD6MGVHik",
+            "y": "OgP4n-z_cWt_w-D8LK96VVPlgLKd3-BNdR8hHLjTQjk",
+            "kid": "edc-signing-key-1",
+            "use": "sig",
+            "alg": "ES256"
+          }
+        ]
+      }
+    }
+  }
+}

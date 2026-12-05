@@ -52,12 +52,17 @@ The picture area shows a silhouette: SD-JWT VC allows placeholders only in text,
 
 ## Issuing a card
 
-The issuer is the card issuer, the competent authority that issues the physical card, or a body acting on its behalf.
+The issuer is the card issuer: the authority or body that a Member State designates to issue the physical card, or a body acting on its behalf. Some card issuers, such as foundations, are neither qualified trust service providers nor public sector bodies, so the [rulebook](#attestation-rulebook) specifies the credential as a non-qualified electronic attestation of attributes, with trust through an [OpenID Federation](https://openid.net/specs/openid-federation-1_0.html). Its trust anchor, `https://disability-card-issuers.trustregistry.eu`, operated by Findynet Cooperative, admits the card issuers that show their government's authorisation, so its members are the list of authorised card issuers until the Commission's list replaces it.
 
-1. Sign the claims as an SD-JWT with `"typ": "dc+sd-jwt"`, `"vct"` set to the URL above and `"vct#integrity"` pinning it, following the [HAIP](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html) profile.
-2. Put your certificate in the `x5c` header. Verifiers validate it against the EU trusted lists.
-3. Bind the credential to the wallet's key (`cnf`) and make it revocable (`status`).
-4. Offer it over [OpenID4VCI](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html) with a `dc+sd-jwt` credential configuration ([example](examples/openid-credential-issuer.json)).
+1. Apply to Findynet Cooperative with your government's authorisation, that you are the card issuer in your country. Findynet verifies it and publishes a [Subordinate Statement](examples/federation/subordinate-statement.json) about you, which sets your legal name, your country and your organisation identifier.
+2. Publish an [Entity Configuration](examples/federation/entity-configuration.json) at `/.well-known/openid-federation`, with the trust anchor in `authority_hints` and your signing key in `metadata.openid_credential_issuer.jwks`.
+3. Sign the claims as an SD-JWT with `"typ": "dc+sd-jwt"`, the key's `kid` in the header, `"vct"` set to the URL above and `"vct#integrity"` pinning it. Add `fed`, your Entity Identifier.
+4. Bind the credential to the wallet's key (`cnf`) and make it revocable (`status`).
+5. Offer it over [OpenID4VCI](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html) with a `dc+sd-jwt` credential configuration ([example](examples/openid-credential-issuer.json)).
+
+Verifiers resolve a trust chain from you to the trust anchor ([its Entity Configuration](examples/federation/trust-anchor-configuration.json)), take your key from the resolved metadata, and check that your country is the credential's `issuing_country`.
+
+This isn't yet [HAIP](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html)-compliant: HAIP requires the issuer's certificate chain in an `x5c` header. Every card issuer will need a qualified electronic seal certificate (QSealC) anyway, to seal the QR code on the physical card. An issuer that has one can already sign with its key and add `x5c`, which makes the credential HAIP-compliant and verifiable against the EU trusted lists, with the same `vct` and claims. Once the Commission's list of card issuers is available, a later rulebook version will require `x5c`, and that list will replace the federation. The rulebook's section 5.7 describes the transition.
 
 ## Example credential
 
@@ -85,13 +90,13 @@ All of the example files are in [`examples/`](examples/). The claims before sign
 }
 ```
 
-The issuer signs them as an SD-JWT. The JWT header ([`european-disability-card-header.json`](examples/sd-jwt-vc/european-disability-card-header.json)) carries the issuer's certificate, here the self-signed [`issuer-certificate.pem`](examples/issuer-certificate.pem):
+The issuer signs them as an SD-JWT. The JWT header ([`european-disability-card-header.json`](examples/sd-jwt-vc/european-disability-card-header.json)) names the signing key that the issuer's [Entity Configuration](examples/entity-configuration.json) publishes:
 
 ```json
 {
   "alg": "ES256",
   "typ": "dc+sd-jwt",
-  "x5c": ["MIICAzCCAaigAwIBAgIU…"]
+  "kid": "edc-signing-key-1"
 }
 ```
 
@@ -127,11 +132,16 @@ A verifier asks for the card over [OpenID4VP](https://openid.net/specs/openid-4-
 
 ## Attestation rulebook
 
-The draft [Attestation Rulebook](rulebooks/european-disability-card/0.1/rulebook-european-disability-card.md) specifies the European Disability Card as an attestation type for EUDI Wallets, following the [EU rulebook template](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/tree/main/template). It sets the rules the type metadata can't express: no personal data beyond Annex I, which claims must be selectively disclosable, holder binding, trust through the EU trusted lists, revocation, and what verifiers may ask for and keep. Its Annex A lists the open issues. [`schema-meta.json`](rulebooks/european-disability-card/0.1/schema-meta.json) is the matching machine-readable record for a catalogue of attestations ([EC TS11](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md), section 4.3).
+The draft [Attestation Rulebook](rulebooks/european-disability-card/0.2/rulebook-european-disability-card.md) specifies the European Disability Card as an attestation type for EUDI Wallets, following the [EU rulebook template](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/tree/main/template). It sets the rules the type metadata can't express: no personal data beyond Annex I, which claims must be selectively disclosable, holder binding, trust through OpenID Federation, admission of card issuers, the transition to X.509 and a qualified electronic seal, revocation, and what verifiers may ask for and keep. Its Annex A lists the open issues. [`schema-meta.json`](rulebooks/european-disability-card/0.2/schema-meta.json) is the matching machine-readable record for a catalogue of attestations ([EC TS11](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md), section 4.3).
+
+| Rulebook | Trust |
+| --- | --- |
+| [0.2](rulebooks/european-disability-card/0.2/rulebook-european-disability-card.md) | Non-qualified EAA. OpenID Federation with Findynet Cooperative's trust anchor as the interim list of card issuers, with a transition to X.509, a QSealC and the Commission's list. The current draft. |
+| [0.1](rulebooks/european-disability-card/0.1/rulebook-european-disability-card.md) | QEAA or PuB-EAA, signed with `x5c` and validated against the EU trusted lists. |
 
 ## Regenerating
 
-`scripts/generate_type.py` writes the type metadata and the 24 card templates from [`scripts/translations.json`](scripts/translations.json), and updates `vct#integrity` in the examples. `scripts/generate_examples.py` then signs each `*-claims.json` in `examples/sd-jwt-vc/` with a new ES256 key and certificate, and rewrites the other example files. It needs `pip install cryptography`.
+`scripts/generate_type.py` writes the type metadata and the 24 card templates from [`scripts/translations.json`](scripts/translations.json), and updates `vct#integrity` in the examples. `scripts/generate_examples.py` then signs each `*-claims.json` in `examples/sd-jwt-vc/` with a new ES256 key and certificate, and rewrites the other example files, including the federation's trust chain for the issuer. It needs `pip install cryptography`.
 
 ```sh
 python3 scripts/generate_type.py

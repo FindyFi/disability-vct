@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
-"""Generate the signed SD-JWT VC example files in examples/.
+"""Generate the signed example files in examples/.
 
 For each example <name>, reads examples/sd-jwt-vc/<name>-claims.json (the
 credential as flat claims), makes the top-level claims selectively
-disclosable, signs the result with a fresh ES256 issuer key and a
-self-signed example certificate, and writes:
+disclosable, signs the result with a fresh ES256 issuer key and writes:
 
     sd-jwt-vc/<name>.sd-jwt            the issued SD-JWT (JWT~disclosure~...~)
-    sd-jwt-vc/<name>-header.json       decoded JWT header, with the certificate in x5c
+    sd-jwt-vc/<name>-header.json       decoded JWT header, naming the key with kid
     sd-jwt-vc/<name>-payload.json      decoded JWT payload (with _sd digests)
     sd-jwt-vc/<name>-disclosures.json  decoded disclosures
-    issuer-certificate.pem             the example issuer certificate
-    card-<locale>.svg                  the card templates filled with the
+    <name>-<locale>.svg                the card templates filled with the
                                        example claims, as a wallet shows them
+
+and the trust chain that a verifier resolves for the issuer (rulebook 0.2,
+chapter 5), each signed (.jwt) and decoded (.json):
+
+    federation/entity-configuration       the card issuer's Entity Configuration,
+                                          publishing the signing key
+    federation/subordinate-statement      the trust anchor's Subordinate Statement
+                                          about the card issuer, with the metadata
+                                          policy that Findynet sets
+    federation/trust-anchor-configuration the trust anchor's Entity Configuration
 
 Claims that the type metadata marks "sd": "never" stay visible.
 
@@ -21,29 +29,30 @@ Requires: pip install cryptography
 """
 
 import base64
-import datetime
 import hashlib
 import json
 import secrets
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from cryptography import x509
-from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
-from cryptography.x509.oid import NameOID
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES_DIR = ROOT / "examples"
 OUT = EXAMPLES_DIR / "sd-jwt-vc"
 ISSUER = "https://edc.example.org"
 ISSUER_NAME = "Example Disability Card Authority"
+KID = "edc-signing-key-1"
+TRUST_ANCHOR = "https://disability-card-issuers.trustregistry.eu"
+ORGANIZATION_IDENTIFIER = "NTRFI-1234567-8"
 # Claims that stay visible: needed to validate or process the credential.
-ALWAYS_VISIBLE = {"iss", "iat", "nbf", "exp", "vct", "vct#integrity", "cnf", "status"}
+ALWAYS_VISIBLE = {"iss", "iat", "nbf", "exp", "vct", "vct#integrity", "cnf", "status", "fed"}
 SITE = "https://disability.digicredential.eu/"
 EXAMPLES = ["european-disability-card"]
 PREVIEW_LOCALES = ["en", "fi"]
+DAY = 86400
 
 
 def b64url(data: bytes) -> str:
@@ -54,13 +63,14 @@ def b64url_json(obj) -> str:
     return b64url(json.dumps(obj, separators=(",", ":"), ensure_ascii=False).encode())
 
 
-def public_jwk(key: ec.EllipticCurvePrivateKey) -> dict:
+def public_jwk(key: ec.EllipticCurvePrivateKey, **extra) -> dict:
     nums = key.public_key().public_numbers()
     return {
         "kty": "EC",
         "crv": "P-256",
         "x": b64url(nums.x.to_bytes(32, "big")),
         "y": b64url(nums.y.to_bytes(32, "big")),
+        **extra,
     }
 
 
@@ -69,33 +79,19 @@ def sign_es256(key: ec.EllipticCurvePrivateKey, data: bytes) -> bytes:
     return r.to_bytes(32, "big") + s.to_bytes(32, "big")
 
 
+def jws(key: ec.EllipticCurvePrivateKey, header: dict, payload: dict) -> str:
+    signing_input = f"{b64url_json(header)}.{b64url_json(payload)}"
+    return f"{signing_input}.{b64url(sign_es256(key, signing_input.encode()))}"
+
+
 def write_json(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
     print(f"wrote {path.relative_to(ROOT)}")
 
 
-def example_certificate(key: ec.EllipticCurvePrivateKey) -> x509.Certificate:
-    """A self-signed certificate standing in for the issuer's QSealC."""
-    name = x509.Name([
-        x509.NameAttribute(NameOID.COUNTRY_NAME, "FI"),
-        x509.NameAttribute(NameOID.ORGANIZATION_NAME, ISSUER_NAME),
-        x509.NameAttribute(NameOID.COMMON_NAME, ISSUER_NAME),
-    ])
-    return (
-        x509.CertificateBuilder()
-        .subject_name(name)
-        .issuer_name(name)
-        .public_key(key.public_key())
-        .serial_number(x509.random_serial_number())
-        .not_valid_before(datetime.datetime(2026, 1, 1, tzinfo=datetime.timezone.utc))
-        .not_valid_after(datetime.datetime(2031, 12, 31, tzinfo=datetime.timezone.utc))
-        .add_extension(x509.SubjectAlternativeName([x509.UniformResourceIdentifier(ISSUER)]), critical=False)
-        .add_extension(x509.KeyUsage(
-            digital_signature=True, content_commitment=False, key_encipherment=False,
-            data_encipherment=False, key_agreement=False, key_cert_sign=False,
-            crl_sign=False, encipher_only=False, decipher_only=False), critical=True)
-        .sign(key, hashes.SHA256())
-    )
+def write_text(path: Path, text: str) -> None:
+    path.write_text(text)
+    print(f"wrote {path.relative_to(ROOT)}")
 
 
 def type_metadata(vct: str) -> dict:
@@ -121,18 +117,16 @@ def preview(metadata: dict, claims: dict, name: str) -> None:
             if "svg_id" in claim:
                 value = claims.get(claim["path"][0], "")
                 svg = svg.replace("{{" + claim["svg_id"] + "}}", escape(str(value)))
-        path = EXAMPLES_DIR / f"{name}-{display['locale']}.svg"
-        path.write_text(svg)
-        print(f"wrote {path.relative_to(ROOT)}")
+        write_text(EXAMPLES_DIR / f"{name}-{display['locale']}.svg", svg)
 
 
-def issue(name: str, issuer_key: ec.EllipticCurvePrivateKey, certificate: x509.Certificate) -> None:
+def issue(name: str, issuer_key: ec.EllipticCurvePrivateKey) -> dict:
     claims = json.loads((OUT / f"{name}-claims.json").read_text())
     metadata = type_metadata(claims["vct"])
     holder_key = ec.generate_private_key(ec.SECP256R1())
     visible = ALWAYS_VISIBLE | never_disclosable(metadata)
 
-    payload = {"iss": ISSUER}
+    payload = {"iss": ISSUER, "fed": ISSUER}
     payload.update({k: v for k, v in claims.items() if k in visible})
     payload["cnf"] = {"jwk": public_jwk(holder_key)}
 
@@ -151,29 +145,95 @@ def issue(name: str, issuer_key: ec.EllipticCurvePrivateKey, certificate: x509.C
     payload["_sd"] = sorted(d["digest"] for d in decoded)
     payload["_sd_alg"] = "sha-256"
 
-    der = certificate.public_bytes(serialization.Encoding.DER)
-    header = {"alg": "ES256", "typ": "dc+sd-jwt", "x5c": [base64.b64encode(der).decode()]}
-    signing_input = f"{b64url_json(header)}.{b64url_json(payload)}"
-    jwt = f"{signing_input}.{b64url(sign_es256(issuer_key, signing_input.encode()))}"
+    header = {"alg": "ES256", "typ": "dc+sd-jwt", "kid": KID}
     # No Key Binding JWT: SD-JWT ends with "~" after the last disclosure.
-    sd_jwt = jwt + "".join(f"~{d}" for d in disclosures) + "~"
+    sd_jwt = jws(issuer_key, header, payload) + "".join(f"~{d}" for d in disclosures) + "~"
 
-    (OUT / f"{name}.sd-jwt").write_text(sd_jwt + "\n")
-    print(f"wrote {(OUT / f'{name}.sd-jwt').relative_to(ROOT)}")
+    write_text(OUT / f"{name}.sd-jwt", sd_jwt + "\n")
     write_json(OUT / f"{name}-header.json", header)
     write_json(OUT / f"{name}-payload.json", payload)
     write_json(OUT / f"{name}-disclosures.json", decoded)
     preview(metadata, claims, name)
+    return claims
+
+
+def statement(key, kid, payload, name):
+    """Write a federation entity statement, signed and decoded."""
+    out = EXAMPLES_DIR / "federation"
+    out.mkdir(exist_ok=True)
+    write_json(out / f"{name}.json", payload)
+    write_text(out / f"{name}.jwt",
+               jws(key, {"alg": "ES256", "typ": "entity-statement+jwt", "kid": kid}, payload) + "\n")
+
+
+def federation(issuer_key: ec.EllipticCurvePrivateKey, claims: dict) -> None:
+    """The trust chain from the card issuer to the trust anchor."""
+    iat = claims["iat"]
+    issuer_fed_key = ec.generate_private_key(ec.SECP256R1())
+    anchor_key = ec.generate_private_key(ec.SECP256R1())
+    issuer_fed_jwks = {"keys": [public_jwk(issuer_fed_key, kid="federation-key-1", use="sig", alg="ES256")]}
+    anchor_jwks = {"keys": [public_jwk(anchor_key, kid="anchor-key-1", use="sig", alg="ES256")]}
+
+    signing_keys = {"keys": [public_jwk(issuer_key, kid=KID, use="sig", alg="ES256")]}
+    credential_issuer = json.loads((EXAMPLES_DIR / "openid-credential-issuer.json").read_text())
+    credential_issuer["jwks"] = signing_keys
+    statement(issuer_fed_key, "federation-key-1", {
+        "iss": ISSUER,
+        "sub": ISSUER,
+        "iat": iat,
+        "exp": iat + DAY,
+        "jwks": issuer_fed_jwks,
+        "authority_hints": [TRUST_ANCHOR],
+        "metadata": {
+            "federation_entity": {
+                "organization_name": ISSUER_NAME,
+                "contacts": ["edc@edc.example.org"],
+            },
+            "openid_credential_issuer": credential_issuer,
+            "vc_issuer": {"jwks": signing_keys},
+        },
+    }, "entity-configuration")
+
+    statement(anchor_key, "anchor-key-1", {
+        "iss": TRUST_ANCHOR,
+        "sub": ISSUER,
+        "iat": iat,
+        "exp": iat + DAY,
+        "jwks": issuer_fed_jwks,
+        "constraints": {"max_path_length": 0},
+        "metadata_policy": {
+            "federation_entity": {
+                "organization_name": {"value": ISSUER_NAME},
+            },
+            "openid_credential_issuer": {
+                "edc_issuing_country": {"value": claims["issuing_country"]},
+                "edc_organization_identifier": {"value": ORGANIZATION_IDENTIFIER},
+            },
+        },
+    }, "subordinate-statement")
+
+    statement(anchor_key, "anchor-key-1", {
+        "iss": TRUST_ANCHOR,
+        "sub": TRUST_ANCHOR,
+        "iat": iat,
+        "exp": iat + DAY,
+        "jwks": anchor_jwks,
+        "metadata": {
+            "federation_entity": {
+                "organization_name": "Findynet Cooperative",
+                "federation_fetch_endpoint": f"{TRUST_ANCHOR}/fetch",
+                "federation_list_endpoint": f"{TRUST_ANCHOR}/list",
+                "policy_uri": f"{TRUST_ANCHOR}/policy",
+            },
+        },
+    }, "trust-anchor-configuration")
 
 
 def main():
     issuer_key = ec.generate_private_key(ec.SECP256R1())
-    certificate = example_certificate(issuer_key)
     for name in EXAMPLES:
-        issue(name, issuer_key, certificate)
-    pem = EXAMPLES_DIR / "issuer-certificate.pem"
-    pem.write_bytes(certificate.public_bytes(serialization.Encoding.PEM))
-    print(f"wrote {pem.relative_to(ROOT)}")
+        claims = issue(name, issuer_key)
+    federation(issuer_key, claims)
 
 
 if __name__ == "__main__":
