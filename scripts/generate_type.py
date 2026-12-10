@@ -29,7 +29,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://disability.digicredential.eu/"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 TEMPLATE = "v1"
 VCT = f"{SITE}credentials/{VERSION}/EuropeanDisabilityCardVCT.json"
 
@@ -44,7 +44,7 @@ CLAIMS = [
     ("given_name", True, "allowed", True),
     ("family_name", True, "allowed", True),
     ("birthdate", True, "allowed", True),
-    ("picture", True, "allowed", False),
+    ("picture", False, "allowed", False),
     ("document_number", True, "allowed", True),
     ("date_of_issuance", True, "never", True),
     ("date_of_expiry", True, "never", True),

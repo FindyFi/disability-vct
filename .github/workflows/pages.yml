@@ -34,12 +34,15 @@ jobs:
         run: |
           status=0
           for f in index.html credentials/0.1.0/EuropeanDisabilityCardVCT.json \
+              credentials/0.2.0/EuropeanDisabilityCardVCT.json \
               templates/svg/EuropeanDisabilityCard_v1_en.svg templates/svg/EuropeanDisabilityCard_v1_sv.svg \
               examples/dcql-query.json \
               rulebooks/european-disability-card/0.1/rulebook-european-disability-card.html \
               rulebooks/european-disability-card/0.1/schema-meta.json \
               rulebooks/european-disability-card/0.2/rulebook-european-disability-card.html \
-              rulebooks/european-disability-card/0.2/schema-meta.json examples/federation/subordinate-statement.json; do
+              rulebooks/european-disability-card/0.2/schema-meta.json \
+              rulebooks/european-disability-card/0.3/rulebook-european-disability-card.html \
+              rulebooks/european-disability-card/0.3/schema-meta.json examples/federation/subordinate-statement.json; do
             [ -e "_site/$f" ] || { echo "::error::_site/$f is missing"; status=1; }
           done
           grep -q '{{given_name}}' _site/index.html || { echo "::error::Placeholders were substituted"; status=1; }

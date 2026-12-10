@@ -8,8 +8,8 @@
       {
         "kty": "EC",
         "crv": "P-256",
-        "x": "bAMZfTbpkQSlUH_76EYCl6-ZyPAIc-dURBMbzWE_Rng",
-        "y": "lzp7CeXbjTGJ5q1_pUe8bzKn3rSkun_cZnU2yUVG2Uw",
+        "x": "YVo0em4g7TJuEnc5tfOEoMHQUaKvPX6nBlx8XF_q9zs",
+        "y": "WZxoKtRaHNmvG8mPWM6E9PRHFMZPRw_cnZnJdhuOINU",
         "kid": "federation-key-1",
         "use": "sig",
         "alg": "ES256"

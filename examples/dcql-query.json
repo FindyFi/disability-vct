@@ -4,17 +4,21 @@
       "id": "european_disability_card",
       "format": "dc+sd-jwt",
       "meta": {
-        "vct_values": ["https://disability.digicredential.eu/credentials/0.1.0/EuropeanDisabilityCardVCT.json"]
+        "vct_values": ["https://disability.digicredential.eu/credentials/0.2.0/EuropeanDisabilityCardVCT.json"]
       },
       "claims": [
         { "id": "expiry", "path": ["date_of_expiry"] },
         { "id": "country", "path": ["issuing_country"] },
         { "id": "picture", "path": ["picture"] },
+        { "id": "given_name", "path": ["given_name"] },
+        { "id": "family_name", "path": ["family_name"] },
         { "id": "assistance", "path": ["assistance"], "values": ["A"] }
       ],
       "claim_sets": [
         ["expiry", "country", "picture", "assistance"],
-        ["expiry", "country", "picture"]
+        ["expiry", "country", "picture"],
+        ["expiry", "country", "given_name", "family_name", "assistance"],
+        ["expiry", "country", "given_name", "family_name"]
       ]
     }
   ]
