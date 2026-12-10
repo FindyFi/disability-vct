@@ -286,7 +286,7 @@ A card may be applied for on paper, without electronic identification, under the
 The digital version is always issued electronically. The issuer identifies and authenticates the person receiving it as the governing framework requires ([section 1.2](#12-governing-framework)): with electronic identification at assurance level substantial or high. In addition:
 
 - The issuer SHALL match the identified person to a card record, using the identifiers that record holds, for example a national identification number, or the name and date of birth. If the match isn't unique, the issuer SHALL NOT issue the attestation.
-- The issuer SHALL issue the attestation only to the holder of the card. This version doesn't define issuing to a person authorised to act for the holder ([Annex A](#annex-a-open-issues)).
+- The issuer SHALL issue the attestation only to the holder of the card. This version doesn't define issuing to a person authorised to act for the holder.
 
 ### 4.3 Holder binding
 
@@ -299,7 +299,7 @@ Binding keeps the attestation from being copied to another wallet; the holder ge
 
 Key binding shows that the attestation is presented from the Wallet Unit it was issued to, not that the person presenting it is the holder. That is checked as on the physical card ([section 4.5](#45-verification-by-a-relying-party)). The attestation is not cryptographically bound to another attestation, such as a PID.
 
-The catalogue record's `attestationLoS` `iso_18045_high` reflects that the holder's key is held by a Wallet Unit; it is a proposal ([Annex A](#annex-a-open-issues)).
+The catalogue record's `attestationLoS` `iso_18045_high` reflects that the holder's key is held by a Wallet Unit.
 
 ### 4.4 Several attestations and re-issuance
 
@@ -326,7 +326,7 @@ A card is used in person: the holder shows it at a ticket office, an entrance or
 
 A presentation without `assistance` doesn't show that the card has no letter 'A': the holder may have withheld it.
 
-Some holders need someone else to operate their wallet, and a card can be applied for by an authorised person on the holder's behalf (Article 7(4) of the Directive). This version of the Rulebook doesn't define how a representative presents the holder's attestation ([Annex A](#annex-a-open-issues)).
+Some holders need someone else to operate their wallet, and a card can be applied for by an authorised person on the holder's behalf (Article 7(4) of the Directive). This version of the Rulebook doesn't define how a representative presents the holder's attestation.
 
 A Relying Party SHALL reject an attestation whose issuer it can't verify ([section 5.3](#53-verifying-the-issuer)). When the status can't be fetched, [section 6.5](#65-status-publication) applies.
 
@@ -485,7 +485,7 @@ Each deadline counts from the moment the issuer records or learns of the event. 
 
 ### 6.4 Revocation at the holder's request
 
-The holder MAY ask the issuer to revoke attestations issued to them, through the channel the issuer provides, authenticating as at issuance ([section 4.2](#42-identification-of-the-subject)) or in a way the card issuer accepts for requests about the card itself, so a lost device doesn't prevent the request. This version doesn't define requests made on the holder's behalf ([Annex A](#annex-a-open-issues)).
+The holder MAY ask the issuer to revoke attestations issued to them, through the channel the issuer provides, authenticating as at issuance ([section 4.2](#42-identification-of-the-subject)) or in a way the card issuer accepts for requests about the card itself, so a lost device doesn't prevent the request. This version doesn't define requests made on the holder's behalf.
 
 Deleting an attestation from a wallet doesn't revoke it.
 
@@ -517,7 +517,7 @@ The `SchemaMeta` record in [`schema-meta.json`](schema-meta.json) follows the da
 | `SchemaMeta` field | Value | Defined in |
 | --- | --- | --- |
 | `version` | `0.3.0` | The table of versions |
-| `attestationLoS` | `iso_18045_high` | [Section 4.3](#43-holder-binding) (a proposal, [Annex A](#annex-a-open-issues)) |
+| `attestationLoS` | `iso_18045_high` | [Section 4.3](#43-holder-binding) |
 | `bindingType` | `key` | [Section 4.3](#43-holder-binding) |
 | `supportedFormats` | `dc+sd-jwt` | [Chapter 3](#3-attestation-encoding) |
 | `schemaURIs` | `https://disability.digicredential.eu/credentials/0.2.0/EuropeanDisabilityCardVCT.json` | [Section 3.2](#32-sd-jwt-vc-based-encoding) |
@@ -573,21 +573,7 @@ The `SchemaMeta` record in [`schema-meta.json`](schema-meta.json) follows the da
 Questions to resolve before version 1.0:
 
 1. **Implementing acts.** The Commission will set the digital version and its technical specifications under Article 9 of the Directive, after consulting persons with disabilities, their organisations and Member State experts (Article 9(4)). This Rulebook follows them once they exist, or is withdrawn.
-2. **Governing framework.** The rules of the Findynet Network are not yet published; section 1.2 will name the documents, their versions and clauses, with links, once they are. Once the Directive applies, section 1.2 will point its rows to the Directive, the measures transposing it and the [Delegated Regulation].
-3. **Holders without electronic identification.** A card can be applied for on paper, but the digital version requires electronic identification ([section 4.2](#42-identification-of-the-subject)). Whether a card issuer may issue it in another way, for example with a one-time code sent to the holder's address, and at what level of assurance.
-4. **Representation and assisted use.** This version defines neither issuing to, nor presentation or revocation requests by, a person authorised to act for the holder ([sections 4.2](#42-identification-of-the-subject), [4.5](#45-verification-by-a-relying-party) and [6.4](#64-revocation-at-the-holders-request)).
-5. **Attribute names.** The names follow the [PID Rulebook]'s SD-JWT VC encoding (`date_of_expiry`, `date_of_issuance`, `document_number`, `picture`). Check them against its current version. The QR payload uses other names (`givenName`, `familyName`, `sub`, `exp`).
-6. **Trust anchor keys.** How Relying Parties obtain and check the trust anchor's federation keys out of band, and how Findynet Cooperative announces key rotation.
-7. **Admission policy.** Findynet Cooperative publishes the admission policy of [section 5.2](#52-who-may-issue), including the forms of government authorisation it accepts from each Member State.
-8. **HAIP.** Attestations without `x5c` aren't HAIP-compliant ([section 3.2](#32-sd-jwt-vc-based-encoding)). Wallets and Relying Parties that support only HAIP's key resolution can verify only attestations that carry `x5c` ([section 5.6](#56-transition-to-x509-certificates)).
-9. **Metadata parameters.** `edc_issuing_country` and `edc_organization_identifier` are defined only by this Rulebook. Whether they should be registered, or replaced by parameters that OpenID Federation or OpenID4VCI define.
-10. **Level of security.** `iso_18045_high` in the catalogue record is a proposal.
-11. **Country code.** `issuing_country` is ISO 3166-1 alpha-2, as in the PID, so Greece is `GR`. The card may show the code the EU uses for Greece, `EL`.
-12. **Latin characters.** A Member State that makes entries in Bulgarian or Greek must also draw up a version of the card in Latin characters (Annex I, point 10). Whether the digital version carries both, and how, without adding personal data.
-13. **Picture.** Format and size of `picture`, for example the requirements for portraits of ISO/IEC 39794-5.
-14. **Translations.** The card's name in each language is the one the language versions of the Directive use in Article 7(5), put in the nominative where the sentence inflects it. The claim labels are drafts and need review by native speakers, in particular 'Assistance (A)'.
-15. **Back side and QR code.** The card templates draw the front side only. Whether wallets should also show the reverse side, which the issuing Member State designs, and whether the digital version should be able to produce the QR payload.
-16. **The letter 'A' in braille.** The templates show 'European Disability Card' in braille but not the 'A' that Annex I, point 8, also asks for in braille, because a template can't show something only when a claim is present.
+2. **Governing framework.** Once the Directive applies, section 1.2 will point its rows to the Directive, the measures transposing it and the [Delegated Regulation].
 
 [Directive]: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202402841
 [Delegated Regulation]: https://data.consilium.europa.eu/doc/document/ST-11772-2026-INIT/en/pdf
