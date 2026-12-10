@@ -1,6 +1,6 @@
 {
-  "vct": "https://disability.digicredential.eu/credentials/0.1.0/EuropeanDisabilityCardVCT.json",
-  "vct#integrity": "sha256-I2guXCBVaswjbkiBPU+BpFvAfFIbuVEkD/nton6OaTY=",
+  "vct": "https://disability.digicredential.eu/credentials/0.2.0/EuropeanDisabilityCardVCT.json",
+  "vct#integrity": "sha256-3Yn+naH5UnpOAYrEeVCgxF85dskq//H7CwwHmH+7UuI=",
   "iat": 1794819600,
   "exp": 1952553599,
   "status": {

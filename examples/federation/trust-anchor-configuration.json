@@ -8,8 +8,8 @@
       {
         "kty": "EC",
         "crv": "P-256",
-        "x": "Uhpm_Tb3QrhQUCLREC4dtn5RJ_eXarCgzwCG4l0m87c",
-        "y": "tGcu2za8HMyhY6owexWRnNdOVgeDg1pJ0EVCePJyP3c",
+        "x": "2kUHZNR0kYgxSg7cPcCcHCqzM6TuM6HsB9PRNeyIcvs",
+        "y": "D6ZHCm7U888TAJqYlzwvrZCJDjTfMQlU69ZTTnCjsjg",
         "kid": "anchor-key-1",
         "use": "sig",
         "alg": "ES256"

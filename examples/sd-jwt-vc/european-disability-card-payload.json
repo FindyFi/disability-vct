@@ -1,8 +1,8 @@
 {
   "iss": "https://edc.example.org",
   "fed": "https://edc.example.org",
-  "vct": "https://disability.digicredential.eu/credentials/0.1.0/EuropeanDisabilityCardVCT.json",
-  "vct#integrity": "sha256-I2guXCBVaswjbkiBPU+BpFvAfFIbuVEkD/nton6OaTY=",
+  "vct": "https://disability.digicredential.eu/credentials/0.2.0/EuropeanDisabilityCardVCT.json",
+  "vct#integrity": "sha256-3Yn+naH5UnpOAYrEeVCgxF85dskq//H7CwwHmH+7UuI=",
   "iat": 1794819600,
   "exp": 1952553599,
   "status": {
@@ -18,18 +18,18 @@
     "jwk": {
       "kty": "EC",
       "crv": "P-256",
-      "x": "Vn7PuwiwGKznpmjeoJJDXcd1uSZRrcXqZuS81lC6IvU",
-      "y": "_OC1D1Y1Bs11x0TinnvqapP2Q6HuypRn-Fn7X2ZylKU"
+      "x": "yYAmvXucB_YdzCPSzGshHRDspwW0rU7od02kPqFBDnk",
+      "y": "yq_r9bjL2JK1a6aPwMrT01s153FPpW8vZdqhIJP4Y1o"
     }
   },
   "_sd": [
-    "CcKbrFZzsMM4JUBw8SGhhr99XX-mw5RwdAmQJGPRtxo",
-    "Dtum4NW8_tMVAd-LQsPSDgYEpPkB5IQT1E5xVyH2Fdc",
-    "QaBncNK7lS6D2ZR0zhuelhLROe_E_tiVlFpfCgGNEjQ",
-    "UrPL3b41nsmP4V-qDWwz3cqzNeYCFaVjJwqEg1TenAw",
-    "ahDl4FfuQIKI4oOB6ynmL9dZxv5oeTaoPgChmPLfV80",
-    "c8Fg4nEDflDtutoqM-z138pSuurnukNHoFZonf8GKDE",
-    "uLNBAal0-a4w2x3cREH5AkwnrPWZeDi0HeiDtVjDi3Y"
+    "-0zP6Kv3gEDY1XK2tABlgOFwraqKFCL4isSLeUdB_vA",
+    "EB8PWbJiBBIST5UXuB7stODIdUlgUAj8eMrsmc9C0rQ",
+    "GfnTG12hNnWv4ioqXfxk6xkGpGMPDDxye4AppHDl-uI",
+    "MvnRK01VzT6yfr-9BCFewEB4Nw9qiVI4Why_7MhwF2s",
+    "SHVtlxB9fzM8YPnBdGCg7GW3ielQPSq5Xge_UAEyL5A",
+    "Uk7AGOXMFGu1_bVjN6TeA39qUHUMQ_Zhze5GuYb6uL0",
+    "kIaOfwqimtIxXKUKR_-i-74Tbksex4fHhwx9JiA0E70"
   ],
   "_sd_alg": "sha-256"
 }
